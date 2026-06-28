@@ -28,7 +28,7 @@ export function UserMenu({ email, role }: { email: string; role?: string }) {
   }
 
   const dashboardHref = role === 'seller' || role === 'admin' ? '/dashboard' : '/orders'
-  const dashboardLabel = role === 'admin' ? 'لوحة الأدمن' : role === 'seller' ? 'لوحة البائع' : 'طلباتي'
+  const dashboardLabel = role === 'seller' || role === 'admin' ? 'لوحة البائع' : 'طلباتي'
 
   return (
     <div className="relative" ref={ref}>
@@ -53,20 +53,20 @@ export function UserMenu({ email, role }: { email: string; role?: string }) {
               </span>
             )}
           </div>
-          <Link href={dashboardHref} onClick={() => setOpen(false)}
-            className="block px-4 py-2.5 text-sm text-gray-300 hover:bg-white/5 hover:text-white transition-colors">
-            {dashboardLabel}
-          </Link>
-          {role !== 'admin' && (
-            <Link href="/orders" onClick={() => setOpen(false)}
-              className="block px-4 py-2.5 text-sm text-gray-300 hover:bg-white/5 hover:text-white transition-colors">
-              طلباتي
-            </Link>
-          )}
           {role === 'admin' && (
             <Link href="/admin" onClick={() => setOpen(false)}
               className="block px-4 py-2.5 text-sm text-gray-300 hover:bg-white/5 hover:text-white transition-colors">
               لوحة الأدمن
+            </Link>
+          )}
+          <Link href={dashboardHref} onClick={() => setOpen(false)}
+            className="block px-4 py-2.5 text-sm text-gray-300 hover:bg-white/5 hover:text-white transition-colors">
+            {dashboardLabel}
+          </Link>
+          {role !== 'admin' && role === 'seller' && (
+            <Link href="/orders" onClick={() => setOpen(false)}
+              className="block px-4 py-2.5 text-sm text-gray-300 hover:bg-white/5 hover:text-white transition-colors">
+              طلباتي
             </Link>
           )}
           <button onClick={handleSignOut} disabled={loading}
